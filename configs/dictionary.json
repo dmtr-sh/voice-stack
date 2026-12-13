@@ -1,0 +1,16 @@
+{
+  "exact_words": {
+    "квен": "Qwen",
+    "квэн": "Qwen",
+    "пайпер": "Piper",
+    "виспер": "Whisper",
+    "лфм": "LFM",
+    "линукс": "Linux",
+    "апи": "API"
+  },
+  "regex_rules": [
+    { "pattern": "\\bэл\\s*эм\\s*студи[оя]\\b", "replace": "LM Studio" },
+    { "pattern": "\\bдип\\s*сик\\b", "replace": "DeepSeek" }
+  ]
+}
+

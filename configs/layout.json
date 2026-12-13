@@ -1,0 +1,22 @@
+{
+  "left_width_pct": 68,
+  "right_width_pct": 32,
+  "left_column": [
+    { "type": "status_bar", "id": "api_stats", "title": "API Stats" },
+    { "type": "frame", "tag": "messages", "title": "Messages / Dialog", "height": 7 },
+    { "type": "status_bar", "id": "audio_in", "title": "Voice Input" },
+    { "type": "frame", "tag": "asr_raw", "title": "ASR Raw Output", "height": 3 },
+    { "type": "status_bar", "id": "asr_status", "title": "ASR Status" },
+    { "type": "frame", "tag": "asr_text", "title": "Recognized Text (Post-Dictionary)", "height": 4 },
+    { "type": "status_bar", "id": "llm_status", "title": "LLM Reasoning Status" },
+    { "type": "status_bar", "id": "tts_status", "title": "TTS Synthesis Status" },
+    { "type": "frame", "tag": "profiling_table", "title": "Profiling History (Last 40 Turns)", "height": 7 }
+  ],
+  "right_column": [
+    { "type": "status_bar", "id": "session_metrics", "title": "Session & Audio Metrics" },
+    { "type": "status_bar", "id": "sys_resources", "title": "Host Resources (CPU / RAM / Disk)" },
+    { "type": "frame", "tag": "profiling_last", "title": "Profiling (Last Turn)", "height": 6 },
+    { "type": "frame", "tag": "profiling_total", "title": "Profiling (Session Total)", "height": 6 },
+    { "type": "frame", "tag": "system_log", "title": "System Events", "height": 8 }
+  ]
+}

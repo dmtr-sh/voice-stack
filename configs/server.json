@@ -1,0 +1,18 @@
+{
+  "server": { "host": "0.0.0.0", "port": 8003 },
+  "active": {
+    "asr_provider": "lfm3_omni",
+    "asr": "lfm3",
+    "asr_model": "lfm3-omni",
+    "brain_id": "lfm3_omni",
+    "llm": "lfm3-omni",
+    "tts_provider": "lfm3_omni",
+    "tts": "lfm3",
+    "tts_model": "lfm3-omni",
+    "lang": "auto",
+    "tts_lang": "auto",
+    "search": false,
+    "omni_passthrough": false
+  },
+  "search": { "max_results": 3, "region": "ru-ru" }
+}

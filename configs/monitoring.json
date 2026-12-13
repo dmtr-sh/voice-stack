@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "interval_sec": 2.0,
+  "mount_points": ["/", "/tmp"]
+}

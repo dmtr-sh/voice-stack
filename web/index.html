@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Assistant Monitor</title>
+  <style>
+    :root { --bg: #121417; --card: #1b1f24; --border: #2e343d; --text: #e6edf3; --muted: #8b949e; --accent: #2f81f7; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+    header { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 14px; background: var(--card); border-bottom: 1px solid var(--border); align-items: center; }
+    button, select, input { background: #262c34; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    .btn-red { background: #da3633; border-color: #f85149; }
+    .btn-yellow { background: #9e6a03; border-color: #d29922; }
+    .btn-green { background: #238636; border-color: #2ea043; }
+    .btn-blue { background: #1f6feb; border-color: #388bfd; }
+    #workspace { display: flex; flex: 1; overflow: hidden; gap: 10px; padding: 10px; }
+    .col { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; transition: border-color 0.15s, box-shadow 0.15s; }
+    .box.active-input { border-color: #3fb950; box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.35); }
+    .box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .box-title { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; font-weight: 600; }
+    .box-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .inline-sel, .inline-btn { padding: 2px 6px; font-size: 12px; border-radius: 4px; background: #161b22; border: 1px solid #30363d; color: var(--text); }
+    .inline-sel:hover, .inline-btn:hover { border-color: var(--accent); }
+    .chk-pill { cursor: pointer; user-select: none; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; border: 1px solid #30363d; background: #161b22; color: var(--muted); }
+    .chk-pill.on { background: rgba(46, 160, 67, 0.22); border-color: #3fb950; color: #3fb950; }
+    .chk-pill.omni { background: rgba(47, 129, 247, 0.22); border-color: #58a6ff; color: #58a6ff; }
+    .status-line { font-family: monospace; font-size: 13px; }
+    .meter-wrap { display: inline-block; width: 100px; height: 10px; background: #0d1117; border-radius: 3px; overflow: hidden; vertical-align: middle; margin: 0 6px; }
+    .meter-fill { height: 100%; background: #2ea043; width: 0%; transition: width 0.08s; }
+    textarea { width: 100%; background: #0d1117; color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px; font-family: monospace; font-size: 13px; resize: vertical; }
+    footer { display: flex; gap: 8px; padding: 8px 14px; background: var(--card); border-top: 1px solid var(--border); }
+    #send_text { flex: 1; }
+    .prof-wrap { max-height: 155px; overflow: auto; border: 1px solid var(--border); border-radius: 4px; background: #0d1117; }
+    .prof-tbl { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 12px; white-space: nowrap; }
+    .prof-tbl th, .prof-tbl td { padding: 3px 7px; border-bottom: 1px solid #21262d; border-right: 1px solid #21262d; text-align: right; }
+    .prof-tbl th:nth-child(-n+6), .prof-tbl td:nth-child(-n+6) { text-align: left; }
+    .prof-tbl thead th { position: sticky; top: 0; background: #161b22; color: #58a6ff; z-index: 1; }
+    .bn-cell { color: #ff7b72; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="btn-red" onclick="sendCmd('interrupt')" title="Abort current processing and clear audio">Interrupt</button>
+    <button class="btn-yellow" onclick="sendCmd('pause')" title="Pause microphone capture and queue">Pause</button>
+    <button class="btn-green" onclick="sendCmd('resume')" title="Resume pipeline">Resume</button>
+    <span id="conn_badge" style="margin-left:auto; font-size:12px; color:#8b949e;">Connecting...</span>
+  </header>
+
+  <div id="workspace">
+    <div id="left_col" class="col" style="width: 68%;"></div>
+    <div id="right_col" class="col" style="width: 32%;"></div>
+  </div>
+
+  <footer>
+    <input id="send_tag" value="in_llm" style="width: 140px;" placeholder="Target tag (in_llm...)" />
+    <select id="send_mode">
+      <option value="replace">replace</option>
+      <option value="append">append</option>
+    </select>
+    <input id="send_text" placeholder="Message or command for frame / stage..." onkeydown="if(event.key==='Enter') sendFrame()" />
+    <button class="btn-blue" onclick="sendFrame()">Send</button>
+  </footer>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/render.js"></script>
+  <script src="/static/js/ws.js"></script>
+</body>
+</html>

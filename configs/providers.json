@@ -1,0 +1,82 @@
+{
+  "providers": {
+    "lfm3_omni": {
+      "name": "LFM3 Omni (8082)",
+      "driver": "lfm_realtime",
+      "capabilities": ["asr", "llm", "tts"],
+      "base_url": "http://127.0.0.1:8082/v1",
+      "ws_uri": "ws://localhost:8082/v1/realtime",
+      "api_key": "none",
+      "auto_discover": true,
+      "models": [
+        { "id": "lfm3-omni", "roles": ["asr", "llm", "tts", "omni"] }
+      ]
+    },
+    "local_whisper": {
+      "name": "Whisper Local (CPU)",
+      "driver": "faster_whisper",
+      "capabilities": ["asr"],
+      "dir": "path1/whisper",
+      "auto_discover": false,
+      "models": [
+        { "id": "small", "roles": ["asr"] },
+        { "id": "base", "roles": ["asr"] }
+      ]
+    },
+    "local_piper": {
+      "name": "Piper Local (ONNX)",
+      "driver": "piper_local",
+      "capabilities": ["tts"],
+      "auto_discover": false,
+      "models": [
+        {
+          "id": "ru_RU-irina-medium",
+          "path": "/path2/piper/ai_models/ru_RU-irina-medium.onnx",
+          "roles": ["tts"]
+        }
+      ]
+    },
+    "local_llamacpp": {
+      "name": "Local LLM (8080)",
+      "driver": "openai_compat",
+      "capabilities": ["llm"],
+      "base_url": "http://localhost:8080/v1",
+      "api_key": "none",
+      "auto_discover": true,
+      "models": [
+        { "id": "qwen", "roles": ["llm"] },
+        { "id": "gemma-3", "roles": ["llm"] }
+      ]
+    },
+    "lmstudio_pc": {
+      "name": "LM Studio",
+      "driver": "openai_compat",
+      "capabilities": ["llm"],
+      "base_url": "http://localhost:1234/v1",
+      "api_key": "lm-studio",
+      "auto_discover": true,
+      "models": [
+        { "id": "deepseek-r1-distill-qwen-7b", "roles": ["llm"] },
+        { "id": "mistralai/devstral-small-2-2512", "roles": ["llm"] }
+      ]
+    },
+    "test": {
+      "name": "Test Remote (8082)",
+      "driver": "openai_compat",
+      "capabilities": ["llm"],
+      "base_url": "http://localhost:8082/v1",
+      "api_key": "none",
+      "auto_discover": true,
+      "models": [
+        { "id": "model.gguf", "roles": ["llm"] }
+      ]
+    }
+  },
+  "prompts": {
+    "lfm_asr": "Transcribe the user's speech accurately into plain text. Output only the transcription, nothing else.",
+    "lfm_tts": "Perform TTS in American English using a female voice.",
+    "lfm_omni": "You are a helpful voice assistant. Answer concisely in 1-2 sentences in the user's language.",
+    "brain_ru": "Ты умный и точный голосовой ассистент. Отвечай кратко и естественно на русском языке в 1-2 предложениях. Если даны результаты поиска в интернете, опирайся на них. Пиши числа словами, без списков, звёздочек и смайлов.",
+    "brain_en": "You are a smart and accurate voice assistant. Answer concisely in 1-2 short sentences in English. Use the provided web search context if relevant. Write numbers as words. No markdown or symbols."
+  }
+}

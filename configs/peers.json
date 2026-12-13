@@ -1,0 +1,9 @@
+{
+  "sync_on_startup": true,
+  "auto_persist": false,
+  "timeout_sec": 3.0,
+  "max_hops": 2,
+  "urls": [
+    "http://localhost:8007"
+  ]
+}

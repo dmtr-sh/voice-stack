@@ -1,0 +1,12 @@
+{
+  "input_device": null,
+  "output_device": null,
+  "api_rate": 16000,
+  "asr_preset_16k": true,
+  "tail_keep_sec": 0.25,
+  "voice_threshold": 220,
+  "silence_sec": 1.2,
+  "min_speech_sec": 0.2,
+  "preroll_chunks": 6,
+  "mic_gain": 2.5
+}
